@@ -1,3 +1,51 @@
+# 일반 로그인
+```
+actor 사용자 as User
+actor 프론트엔드 as FE
+participant AuthMiddleware
+participant AuthController
+participant AuthService
+
+== 로그인 ==
+
+User -> FE: 로그인 요청 (email, password)
+FE -> AuthController: POST /auth/sign-in (로그인 요청)
+AuthController -> AuthService: signIn(SignInDto)
+AuthService -> AuthService: 비밀번호 확인 (verifyPassword)
+AuthService -> AuthService: 토큰 생성 (createTokens)
+AuthService --> AuthController: accessToken + refreshToken
+AuthController -> FE: 액세스 토큰 + 리프레시 토큰 (HTTP 헤더, 쿠키)
+
+== 액세스 토큰 만료 ==
+
+FE -> AuthMiddleware: API 요청 (액세스 토큰 포함)
+AuthMiddleware -> AuthService: 토큰 검증 (verifyToken)
+alt 액세스 토큰 만료됨
+    AuthService --> AuthMiddleware: "Access token expired" 오류
+    AuthMiddleware --> FE : "Access token expired" 오류
+    FE -> AuthController: POST /auth/refresh-accessToken (리프레시 토큰 포함)
+    AuthController -> AuthService: verifyToken(refreshToken)
+    alt 리프레시 토큰 유효
+        AuthService -> AuthService: 새로운 액세스 토큰 생성 (createAccessTokenAgain)
+        AuthService --> AuthController: 새로운 액세스 토큰
+        AuthController -> FE: 새로운 액세스 토큰
+    else 리프레시 토큰 만료됨
+        AuthService --> AuthController: "Refresh token expired" 오류
+        AuthController -> FE: "Refresh token expired" 오류
+        FE -> User: 로그인 페이지로 이동
+    end
+end
+
+== 유효한 액세스 토큰 ==
+
+FE -> AuthMiddleware: API 요청 (액세스 토큰 포함)
+AuthMiddleware -> AuthService: 토큰 검증 (verifyToken)
+alt 액세스 토큰 유효
+    AuthService --> AuthMiddleware: "토큰 유효" 응답
+    AuthMiddleware -> FE: 요청 처리 결과
+end
+```
+
 # 카카오 소셜로그인
 ```
 @startuml

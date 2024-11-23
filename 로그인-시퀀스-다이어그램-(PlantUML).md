@@ -1,4 +1,10 @@
 # 일반 로그인
+
+![트립텔러일반](https://github.com/user-attachments/assets/bc0a6fe2-2483-4f64-baaf-cc4958f8e2ab)
+
+<details>
+<summary>텍스트</summary>
+
 ```
 actor 사용자 as User
 actor 프론트엔드 as FE
@@ -46,7 +52,14 @@ alt 액세스 토큰 유효
 end
 ```
 
+</details>
+
 # 카카오 소셜로그인
+
+![트립텔러카카오](https://github.com/user-attachments/assets/fe6d9f09-6e4d-4f12-8903-46183cfeba3f)
+
+<details>
+<summary>텍스트</summary>
 ```
 @startuml
 actor 사용자
@@ -81,3 +94,4 @@ BE -> FE : AccessToken 반환
 FE -> 사용자 : 로그인 완료
 @enduml
 ```
+</details>

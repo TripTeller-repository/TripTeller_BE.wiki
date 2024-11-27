@@ -28,10 +28,10 @@ nano ecosystem.config.js
 module.exports = {
   apps: [
     {
-      name: main,  
+      name: 'main',  
       script: 'dist/main.js',
-      instances: 1,
-      exec_mode: 'fork',
+      instances: 2,
+      exec_mode: 'cluster',
       env: {
         TZ: 'Asia/Seoul',
       },
